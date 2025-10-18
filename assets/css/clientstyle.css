@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap');
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --black: #000;
+    --white: #fff;
+    --Fonts-Custom: "Montserrat", sans-serif;
+}
+
+body{
+    font-family: var(--Fonts-Custom);
+}
+
+ol, ul{
+    list-style: none;
+}
+
+a{
+    text-decoration: none;
+    color: var(--black);
+    font-family: var(--Fonts-Custom);
+}
+
+.clear{
+    clear: both;
+}
+
+.container{
+    max-width: 80%;
+    margin: auto;
+}
+
+.Menu{
+    max-width: 100%;
+    margin: auto;
+    background-color: var(--black);
+}
+
+.Menu img{
+    width: 100px;
+}
+
+/* Flex layout */
+.Menu .Menu-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Left: Logo */
+.Menu .left {
+    flex: 1;
+}
+
+/* Right: Navigation */
+.Menu .right {
+    flex: 2;
+    position: relative;
+}
+
+.Menu .right ul {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.Menu .right li a {
+    position: relative;
+    display: inline-block;
+    padding: 20px 10px 10px 10px;
+    color: var(--white);
+    transition: color 0.3s ease;
+}
+
+/* Hover underline */
+.Menu .right li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+    width: 0%;
+    height: 2px;
+    background-color: var(--white);
+    transition: width 0.3s ease;
+}
+
+.Menu .right li a:hover::after,
+.Menu .right li a.active::after {
+    width: 100%;
+}
+
+.Menu .right li a:hover {
+    color: #00E5FF;
+}
+
+/* Hamburger menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--white);
+    transition: all 0.3s ease;
+}
+
+/* Active hamburger animation */
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+    .Menu .right ul {
+        flex-direction: column;
+        margin: auto;
+        background-color: var(--black);
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 200px;
+        display: none;
+    }
+
+    .Menu .right ul.show {
+        display: flex;
+    }
+    .Menu .right ul li{
+        margin: auto;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}

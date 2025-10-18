@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foram Infotech Menu</title>
+    <link rel="stylesheet" href="/assets/css/clientstyle.css">
+</head>
+<body>
+    <div class="Menu">
+        <div class="container">
+            <div class="Menu-content">
+                <!-- Left: Logo -->
+                <div class="left">
+                    <img src="/assets/img/Foram infotech Logo Black.jpg" alt="Logo">
+                </div>
+
+                <!-- Right: Navigation + Hamburger -->
+                <div class="right">
+                    <ul id="nav-links">
+                        <li><a href="#" class="active">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Login</a></li>
+                    </ul>
+                    <!-- Hamburger -->
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="clear"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS for Hamburger -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+            hamburger.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
